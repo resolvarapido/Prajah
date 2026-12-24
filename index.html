@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0066ff">
+<title>PraJá – Profissionais perto de você</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--b:#0066ff;--b2:#00b3ff;--y:#FFD600;--ink:#1a1a2e;--mu:#666;--bg:#f0f2f5;--ln:#e4e6ea}
+body{font:.9375rem/1.45 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.login{min-height:100vh;min-height:100dvh;background:linear-gradient(135deg,#0047b3,var(--b));display:flex;align-items:center;padding:20px}
+.lb{background:#fff;border-radius:24px;padding:30px 24px;width:100%;box-shadow:0 20px 60px #0004}
+.logo{font-weight:700;color:#fff}.logo span{color:var(--y)}
+.lb .logo{color:var(--b);font-size:2.125rem;text-align:center}
+.sub{text-align:center;color:var(--mu);font-size:0.8125rem;margin:2px 0 14px}
+label{display:block;font-size:0.8125rem;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--ln);border-radius:12px;background:#f8f9fa}
+input:focus,textarea:focus,select:focus{border-color:var(--b);outline:0;background:#fff}
+.err{color:#b3261e;font-size:0.8125rem;margin-top:10px;min-height:18px}
+.pri,.sec{font-weight:600;padding:14px;border-radius:12px;width:100%;margin-top:12px}
+.pri{background:linear-gradient(135deg,#0047b3,var(--b));color:#fff}
+.sec{background:#e8f0fe;color:var(--b)}
+button:disabled{opacity:.6}
+.top{position:sticky;top:0;z-index:20;background:var(--b);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 8px 10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.top h1{flex:1;font-size:1.25rem}
+.ic{color:#fff;font-size:1.25rem;min-width:40px;height:40px;position:relative}
+.bd{position:absolute;top:2px;right:0;background:#ff4444;color:#fff;font:600 .625rem/18px Poppins,sans-serif;min-width:18px;height:18px;border-radius:9px;padding:0 4px;font-style:normal;text-align:center}
+.page{padding:16px 16px 96px}
+h2{font-size:1.125rem;margin-bottom:10px}
+.sb{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:2px 14px;box-shadow:0 2px 12px #0001}
+.sb input{border:0;background:none;padding:12px 0}
+.loc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px;font-size:0.875rem;font-weight:600}
+.loc small{display:block;font-weight:400;color:var(--mu)}
+.loc button{background:#e8f0fe;color:var(--b);font-weight:500;font-size:0.8125rem;padding:6px 14px;border-radius:20px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;background:#fff;border:2px solid transparent;border-radius:20px;padding:6px 14px;font-size:0.8125rem;font-weight:500}
+.chips .on{border-color:var(--b);background:#e8f0fe;color:var(--b)}
+.ctl{display:flex;gap:8px;margin-bottom:12px}.ctl select{padding:8px 10px;font-size:0.8125rem}
+.ctl button{flex:none;background:#fff;border-radius:12px;padding:0 14px;font-size:0.8125rem;font-weight:500}.ctl .on{background:#ffe9ec;color:#c0182f}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001;margin-bottom:12px;position:relative}
+.cm{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.av{width:52px;height:52px;border-radius:50%;background:#e8f0fe;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.in{flex:1;min-width:0}.in b,.in small{display:block}.in small{color:var(--mu);font-size:0.8125rem}
+.pr{text-align:right;font-weight:700;color:var(--b);padding-bottom:18px}.pr small{display:block;font-weight:400;color:var(--mu);font-size:0.6875rem}
+.hv{position:absolute;bottom:6px;right:10px;font-size:1.25rem;color:#767b85}.hv.on{color:#e0245e}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:12px;background:#fff3cd;color:#856404}
+.active .tag{background:#cce5ff;color:#004085}.done .tag{background:#d4edda;color:#155724}.canceled .tag{background:#eee;color:#666}
+.ord p{font-size:0.875rem;color:#555;margin-top:4px}
+.ph{display:flex;gap:8px;margin-top:8px}.ph img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.act{margin-top:10px;justify-content:flex-start;flex-wrap:wrap}
+.act>button{background:#e8f0fe;color:var(--b);font-size:0.8125rem;font-weight:600;padding:7px 14px;border-radius:10px}.act .x{background:#fdecea;color:#b3261e}
+.stars{font-size:0.8125rem;color:var(--mu)}.stars button,.stars i{font-size:1.375rem;color:#ccc;font-style:normal;padding:0 1px}.stars .on{color:#f5a623}
+.empty{text-align:center;color:var(--mu);padding:40px 20px}.empty div{font-size:3.25rem}.empty h3{color:var(--ink)}
+#msgs{display:flex;flex-direction:column;gap:8px;padding-bottom:20px}
+.bb{max-width:80%;padding:9px 13px;border-radius:16px;font-size:0.875rem;overflow-wrap:anywhere}
+.bb small{display:block;font-size:0.625rem;opacity:.6;text-align:right}
+.me{align-self:flex-end;background:var(--b);color:#fff;border-bottom-right-radius:4px}.pro{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+#mf{position:fixed;bottom:0;width:100%;max-width:480px;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 20px #0001}
+#mf button{background:var(--b);color:#fff;border-radius:12px;padding:0 18px;font-weight:600}
+.nav{position:fixed;bottom:0;width:100%;max-width:480px;display:flex;background:#fff;box-shadow:0 -4px 20px #0002;padding:6px 0 max(8px,env(safe-area-inset-bottom));z-index:30}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:0.6875rem;color:#555;position:relative;padding:4px}
+.nav button span{font-size:1.375rem}.nav .on{color:var(--b);font-weight:600}.nav .bd{right:22%;top:0}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.mc{background:#fff;border-radius:24px 24px 0 0;padding:22px 20px;width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto}
+.cnt{float:right;font-size:0.75rem;font-weight:400;color:#666}
+.pv{display:flex;gap:10px}.pv div{position:relative}.pv img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+.pv button{position:absolute;top:-6px;right:-6px;background:#e0245e;color:#fff;width:22px;height:22px;border-radius:50%;font-size:0.75rem}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:12px;font-size:0.8125rem;opacity:0;transition:opacity .3s;z-index:99;pointer-events:none;max-width:90%;text-align:center}#toast.show{opacity:1}
+.dt{text-align:center}.dt .av{width:88px;height:88px;font-size:2.75rem;margin:0 auto 8px}
+.kp{display:flex;gap:10px;margin:14px 0}.kp div{flex:1;background:#f8f9fa;border-radius:12px;padding:10px;font-weight:700;color:var(--b)}.kp small{display:block;font-weight:400;color:var(--mu);font-size:0.75rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button,select,input{min-height:44px}.pv button{min-height:32px;width:32px;height:32px}
+:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1a1a2e;outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+.sb:focus-within{outline:3px solid #1a1a2e}#ttl:focus{outline:0;box-shadow:none}
+#mf{left:50%;transform:translateX(-50%)}#mf input{min-width:0}
+.ctl,.loc,.kp{flex-wrap:wrap}.ctl select{flex:1;min-width:150px}.in,.top h1,.card h2{overflow-wrap:anywhere}
+.a11y{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.a11y button{flex:1;background:#e8f0fe;color:#0047b3;border-radius:12px;padding:10px;font-weight:600}
+.ac,.ac body,.ac body *{background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important}
+.ac button,.ac input,.ac textarea,.ac select,.ac .card,.ac .bb{border:2px solid #fff!important}
+.ac .on,.ac [aria-pressed=true]{color:#ff0!important;border:3px solid #ff0!important;text-decoration:underline}
+.ac :focus-visible{outline:3px solid #ff0!important}
+.lk{display:block;text-decoration:none;text-align:center}#sw{display:flex;align-items:center;gap:10px;margin:0 0 12px auto;padding:8px 16px 8px 10px;border-radius:40px;background:#fff;font-weight:700;box-shadow:0 2px 12px #0003}
+#sw i{width:28px;height:28px;border-radius:50%;flex:none;background:#d50000;box-shadow:0 0 0 5px #d5000033}
+#sw[aria-checked=true] i{background:#00a63e;box-shadow:0 0 0 5px #00a63e44}
+.ac body #sw i{background-color:#ff3b30!important}.ac body #sw[aria-checked=true] i{background-color:#00e05a!important}
+</style>
+</head>
+<body>
+<main class="login" id="login">
+<form class="lb" data-submit="enter(event)" novalidate>
+<div class="logo">Pra<span>Já</span></div>
+<p class="sub">Encontre profissionais perto de você</p>
+<label for="fn">Nome completo</label><input id="fn" autocomplete="name">
+<label for="fc">CPF</label><input id="fc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+<label for="fp">Telefone com DDD</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+<label for="fa">Endereço</label><input id="fa" autocomplete="street-address" placeholder="Rua, número">
+<label for="ft">Cidade e estado</label><input id="ft" autocomplete="address-level2">
+<p class="err" id="fe" role="alert"></p>
+<button class="pri" id="fb"></button>
+<button type="button" class="sec" id="fx" hidden>Cancelar</button>
+<p class="sub" style="margin-top:14px">Seus dados ficam salvos apenas neste aparelho.</p>
+<div class="a11y" role="group" aria-label="Acessibilidade"><button type="button" data-click="letra()">🔠 Tamanho da letra</button><button type="button" class="bac" data-click="contraste()">◐ Alto contraste</button></div>
+</form>
+</main>
+
+<div id="app" hidden>
+<header class="top">
+<button class="ic" id="back" data-click="voltar()" aria-label="Voltar" hidden>←</button>
+<h1 class="logo" id="ttl" tabindex="-1"></h1>
+<button class="ic" data-click="nav('chat')" aria-label="Conversas">💬<i class="bd" id="hb" hidden></i></button>
+</header>
+
+<section class="page" id="p-home">
+<div class="sb"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Buscar profissional ou serviço" aria-label="Buscar" data-input="list()"></div>
+<div class="loc"><div><span id="loc"></span></div><button data-click="gps()">📡 Usar GPS</button></div>
+<div class="chips" id="ch"></div>
+<div class="ctl"><select id="so" data-change="list()" aria-label="Ordenar"><option value="d">Mais perto</option><option value="rt">Melhor avaliados</option><option value="pr">Menor preço</option></select>
+<button id="fv" data-click="onlyFav=!onlyFav;this.classList.toggle('on',onlyFav);list()">♥ Favoritos</button></div>
+<div id="pl"></div>
+</section>
+<section class="page" id="p-orders"><div id="ol"></div></section>
+<section class="page" id="p-chat"><div id="cl"></div></section>
+<section class="page" id="p-conv"><div id="msgs" role="log" aria-label="Mensagens"></div>
+<form id="mf" data-submit="send(event)"><input id="mi" placeholder="Escreva uma mensagem" aria-label="Mensagem" autocomplete="off"><button>Enviar</button></form></section>
+<section class="page" id="p-profile"><button id="sw" type="button" role="switch" aria-checked="false" aria-label="Prestador de serviço" data-click="liga()"></button>
+<div class="card" id="pf" style="text-align:center"></div>
+<div class="a11y" role="group" aria-label="Acessibilidade"><button type="button" data-click="letra()">🔠 Tamanho da letra</button><button type="button" class="bac" data-click="contraste()">◐ Alto contraste</button></div>
+<button class="sec" id="pje" type="button" data-click="abrePj()" hidden>🧰 Editar dados de prestador</button>
+<form class="card" id="pjf" data-submit="salvaPj(event)" novalidate hidden><h2>Cadastro de prestador</h2>
+<label for="nf">Nome fantasia (como vai aparecer)</label><input id="nf" maxlength="60">
+<label for="rs">Razão social ou nome do responsável</label><input id="rs" maxlength="100">
+<label for="tp">Vai se cadastrar com</label><select id="tp"><option value="cpf">CPF (autônomo)</option><option value="cnpj">CNPJ (empresa ou MEI)</option></select>
+<label for="cj">Número do CPF ou CNPJ</label><input id="cj" autocomplete="off" autocapitalize="characters" maxlength="18">
+<label for="ct">Tipo de serviço</label><select id="ct"></select>
+<label for="tl">Telefone com DDD</label><input id="tl" type="tel">
+<label for="wt">WhatsApp com DDD</label><input id="wt" type="tel">
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="email">
+<label for="en">Endereço comercial (rua, número, bairro)</label><input id="en" >
+<label for="cd">Cidade e estado</label><input id="cd" >
+<label for="vh">Preço por hora (R$)</label><input id="vh" type="number" inputmode="numeric" min="1">
+<label for="xp">Anos de experiência</label><input id="xp" type="number" inputmode="numeric" min="0">
+<label for="sb">Sobre o seu serviço</label><textarea id="sb" rows="3" maxlength="200"></textarea>
+<label for="idt">Documento de identificação</label><select id="idt"><option value="rg">Identidade (RG)</option><option value="cnh">CNH</option><option value="crnm">Estrangeiro: CRNM (registro migratório)</option><option value="pas">Estrangeiro: passaporte</option></select>
+<div id="docs"></div>
+<p class="sub" style="margin-top:10px">As fotos são só conferidas na tela: não ficam salvas nem são enviadas.</p>
+<p class="sub" style="margin-top:10px">Ao salvar, nome, contatos, endereço e CNPJ (o CPF nunca aparece) comercial aparecem no seu anúncio.</p>
+<div id="vb" hidden><p id="vt" role="status"></p><label for="vc">Código de 6 dígitos</label><input id="vc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="pri" type="button" id="vok">Confirmar código</button><button class="sec" type="button" id="vre">Reenviar código</button></div>
+<div id="rc"></div>
+<p class="err" id="pe" role="alert"></p><button class="pri" id="ps">Salvar e ligar</button><button type="button" class="sec" data-click="rpf()">Cancelar</button></form>
+<button class="sec" data-click="showLogin()">✏️ Editar perfil</button>
+<button class="sec" style="background:#fdecea;color:#b3261e" data-click="out()">Sair</button></section>
+<section class="page" id="p-detail"><div id="dc"></div></section>
+
+<nav class="nav" id="nv">
+<button data-p="home" data-click="nav('home')"><span aria-hidden="true">🏠</span>Início</button>
+<button data-p="orders" data-click="nav('orders')"><span aria-hidden="true">📋</span>Pedidos<i class="bd" id="bo" hidden></i></button>
+<button data-p="chat" data-click="nav('chat')"><span aria-hidden="true">💬</span>Chat<i class="bd" id="bc" hidden></i></button>
+<button data-p="profile" data-click="nav('profile')"><span aria-hidden="true">👤</span>Perfil</button>
+</nav>
+</div>
+
+<div class="ov" id="m" hidden data-click="if(event.target===this)closeM()">
+<form class="mc" role="dialog" aria-modal="true" aria-labelledby="mt" data-submit="sub(event)">
+<h2 id="mt"></h2>
+<label for="md">Descreva o serviço <span class="cnt" id="cc">0/150</span></label>
+<textarea id="md" maxlength="150" rows="3" placeholder="Ex.: Trocar o chuveiro elétrico do banheiro"></textarea>
+<label for="mw">Quando? <span class="cnt">vazio = o quanto antes</span></label>
+<input type="datetime-local" id="mw">
+<label>Fotos (até 3)</label>
+<div class="pv" id="pv"></div>
+<button type="button" class="sec" id="pa" data-click="$('pi').click()">📷 Adicionar fotos</button>
+<input type="file" id="pi" accept="image/*" multiple hidden data-change="addPh(this)">
+<p class="err" id="mr" role="alert"></p>
+<div class="row"><button type="button" class="sec" data-click="closeM()">Cancelar</button><button class="pri" id="ms">Enviar solicitação</button></div>
+</form>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const K='praja:v2',C=[-27.1004,-52.6152],BK={detail:'home',conv:'chat'},T={orders:'Meus pedidos',chat:'Conversas',profile:'Perfil',detail:'Profissional'};
+const ST={pending:'Aguardando',active:'Confirmado',done:'Concluído',canceled:'Cancelado'};
+const CAT=[['🔌','Eletricista'],['🔧','Encanador'],['🧹','Diarista'],['🔨','Pedreiro'],['🎨','Pintor'],['🔩','Mecânico'],['🌿','Jardineiro'],['🛋️','Montador'],['📸','Fotógrafo'],['💪','Personal'],['👩‍🍳','Cozinheira'],['🚚','Fretes'],['👩‍🏫','Professor'],['🖥️','TI'],['🧵','Costureira'],['🔑','Chaveiro']];
+const RP=['Combinado! Posso passar no horário que você preferir.','Pode me mandar mais detalhes ou fotos do local?','Certo, anotei. Faço o orçamento assim que ver o serviço.','Tenho agenda essa semana. Qual o melhor horário?'];
+// nome, avatar, especialidade, categoria, anos, nota, avaliações, preço/h, km do centro, sobre
+const P=[
+["Carlos Eduardo","👨‍🔧","Eletricista",0,8,4.9,127,70,1.2,"Instalações residenciais e comerciais. Emergências 24h."],
+["Fernando Mello","👨‍🔧","Eletricista",0,12,4.8,89,75,3.5,"Automação, quadros de distribuição e manutenção industrial."],
+["Ana Carolina","👩‍🔧","Encanadora",1,6,4.8,94,65,2.5,"Vazamentos, banheiros e cozinhas."],
+["Roberto Alves","👨‍🔧","Encanador",1,10,4.7,156,60,4,"Desentupimento, aquecedores e bombas d'água."],
+["Mariana Oliveira","🧹","Diarista",2,4,4.7,56,50,3.8,"Limpeza pesada e organização, com produtos próprios."],
+["Patrícia Lima","🧹","Diarista",2,7,4.6,78,55,2.8,"Limpeza pós-obra e faxina completa."],
+["Roberto Pereira","👨‍🏭","Pedreiro",3,15,4.9,203,80,4.2,"Alvenaria, reboco, contrapiso e acabamentos."],
+["João Silva","👨‍🏭","Pedreiro",3,8,4.5,67,70,5.5,"Reformas, muros, calçadas e pequenas obras."],
+["Patrícia Flores","🎨","Pintora",4,7,4.6,78,55,2,"Pintura interna e externa, residencial e comercial."],
+["André Ramos","🎨","Pintor",4,5,4.4,45,50,3.2,"Texturas, gesso e pintura de acabamento."],
+["Fernando Mendes","🔩","Mecânico",5,12,4.8,156,75,3.5,"Mecânica geral, revisão preventiva e guincho."],
+["Rafael Costa","🔩","Mecânico",5,6,4.3,34,60,6,"Motor, suspensão e freios. Orçamento sem compromisso."],
+["Juliana Costa","🌿","Jardineira",6,5,4.5,43,45,5,"Paisagismo e manutenção de áreas verdes."],
+["Marcos Vinícius","🌿","Jardineiro",6,8,4.4,38,50,4.8,"Corte de grama, poda e plantio."],
+["André Luiz","🛋️","Montador de Móveis",7,6,4.7,89,50,1.8,"Móveis planejados e sob medida."],
+["Paulo Sérgio","🛋️","Montador de Móveis",7,4,4.2,56,45,3,"Móveis de cozinha, quarto e sala."],
+["Cristiane Martins","👩‍🍳","Cozinheira",10,10,4.8,92,60,2.1,"Comida caseira para eventos e dia a dia."],
+["Lucas Oliveira","📸","Fotógrafo",8,8,4.9,134,80,3.5,"Eventos, casamentos e ensaios."],
+["Gabriela Santos","💪","Personal Trainer",9,6,4.7,67,65,2.5,"Treino em casa, academia ou ao ar livre."],
+["Bruno Rocha","🚚","Fretes e Mudanças",11,9,4.6,78,90,4,"Mudanças e fretes em Chapecó e região."],
+["Amanda Nunes","👩‍🏫","Professora Particular",12,5,4.5,56,55,3,"Matemática, português e inglês."],
+["Ricardo Almeida","🖥️","Técnico de Informática",13,7,4.4,45,60,2.8,"Manutenção de computadores, redes e suporte."],
+["Fernanda Lima","🧵","Costureira",14,12,4.8,89,50,1.5,"Ajustes, reformas e roupas sob medida."],
+["Daniel Ferreira","🔑","Chaveiro",15,10,4.7,134,55,2,"Chaves codificadas e abertura de portas e carros."]
+].map((r,i)=>({id:i+1,n:r[0],av:r[1],sp:r[2],c:r[3],ex:r[4],rt:r[5],rv:r[6],pr:r[7],d0:r[8],ab:r[9]}));
+
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=Object.assign({u:null,orders:[],chats:[],fav:[]},S);if(S.u&&S.u.pj&&!(S.u.pj.ok&&S.u.pj.docsOk))S.u.on=false;
+let cur='',cat=-1,onlyFav=false,cp=null,op=0,ph=[],U={x:0,y:0},tt;
+const $=id=>document.getElementById(id),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+hm=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),
+nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),
+dist=p=>Math.hypot(p.d0*Math.cos(p.id*2.4)-U.x,p.d0*Math.sin(p.id*2.4)-U.y),
+fd=p=>dist(p).toFixed(1).replace('.',',')+' km',
+empty=(i,t,s)=>`<div class="empty"><div>${i}</div><h3>${t}</h3><p>${s}</p></div>`;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){try{const c=JSON.parse(JSON.stringify(S));c.orders.forEach(o=>o.ph=[]);localStorage.setItem(K,JSON.stringify(c))}catch(x){}}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------- cadastro ---------- */
+function cpfOk(c){c=c.replace(/\D/g,'');if(c.length!=11||/^(\d)\1+$/.test(c))return false;for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if((s*10%11)%10!=c[t])return false}return true}
+$('fc').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
+$('fp').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length>9?v.replace(/(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3'):v.replace(/(\d{2})(\d+)/,'($1) $2')};
+function enter(e){e.preventDefault();const g=i=>$(i).value.trim(),n=g('fn'),c=g('fc'),p=g('fp'),a=g('fa'),t=g('ft'),
+m=n.length<3?'Digite seu nome completo.':!cpfOk(c)?'CPF inválido. Confira os 11 dígitos.':p.replace(/\D/g,'').length<10?'Telefone inválido. Inclua o DDD.':a.length<5?'Digite seu endereço com número.':t.length<3?'Informe cidade e estado.':'';
+$('fe').textContent=m;['fn','fc','fp','fa','ft'].forEach(i=>$(i).removeAttribute('aria-invalid'));if(m){const i=n.length<3?'fn':!cpfOk(c)?'fc':p.replace(/\D/g,'').length<10?'fp':a.length<5?'fa':'ft';$(i).setAttribute('aria-invalid','true');$(i).focus();return}S.u=Object.assign({},S.u,{n,c,p,a,t});save();start()}
+function showLogin(){$('app').hidden=true;$('login').hidden=false;const u=S.u||{};$('fn').value=u.n||'';$('fc').value=u.c||'';$('fp').value=u.p||'';$('fa').value=u.a||'';$('ft').value=u.t||'Chapecó - SC';$('fx').hidden=!S.u;$('fb').textContent=S.u?'Salvar alterações':'Entrar no PraJá';$('fe').textContent=''}
+$('fx').onclick=()=>start();
+function out(){if(!confirm('Sair apaga seu cadastro, pedidos e conversas deste aparelho. Continuar?'))return;S={u:null,orders:[],chats:[],fav:[]};save();pilha=[];showLogin()}
+function start(){$('login').hidden=true;$('app').hidden=false;setLoc(S.u.a,S.u.t);chips();list();badges();S.orders.filter(o=>o.st=='pending').forEach(acc);nav('home')}
+const setLoc=(a,t)=>$('loc').innerHTML=esc(a)+'<small>'+esc(t)+'</small>';
+
+/* ---------- navegação ---------- */
+let pilha=[],antes=null;
+const empurra=()=>{try{history.pushState(1,'')}catch(e){}};
+function nav(p,volta){const mudou=cur&&cur!==p;if(mudou&&!volta){pilha.push(cur);empurra()}cur=p;document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!=='p-'+p);document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+$('back').hidden=!BK[p];$('nv').hidden=p=='conv';$('ttl').innerHTML=p=='home'?'Pra<span>Já</span>':esc(T[p]||'');scrollTo(0,0);
+if(p=='orders')ro();if(p=='chat')rc();if(p=='profile')rpf();if(p=='conv'){$('ttl').textContent=P[op-1].n;rm()}if(mudou)$('ttl').focus({preventScroll:true})}
+function voltar(){if(history.state&&pilha.length)history.back();else nav(pilha.pop()||'home',true)}
+window.onpopstate=()=>{if(!$('m').hidden){closeM();empurra();return}if(!$('app').hidden)nav(pilha.pop()||'home',true)};
+function badges(){const o=S.orders.filter(o=>o.st=='pending'||o.st=='active').length,u=S.chats.reduce((a,c)=>a+c.unread,0);[['bo',o],['bc',u],['hb',u]].forEach(([i,n])=>{$(i).hidden=!n;$(i).textContent=n})}
+
+/* ---------- busca e lista ---------- */
+function chips(){$('ch').innerHTML=[['⭐','Todos'],...CAT].map((c,i)=>`<button class="${cat==i-1?'on':''}" data-click="cat=${i-1};chips();list()">${c[0]} ${c[1]}</button>`).join('')}
+function list(){const q=nz($('q').value.trim()),s=$('so').value;
+const r=P.filter(p=>(cat<0||p.c==cat)&&(!onlyFav||S.fav.includes(p.id))&&(!q||nz(p.n+' '+p.sp+' '+p.ab).includes(q)));
+r.sort(s=='rt'?(a,b)=>b.rt-a.rt:s=='pr'?(a,b)=>a.pr-b.pr:(a,b)=>dist(a)-dist(b));
+const m=meu();if(m&&!onlyFav&&(cat<0||m.c==cat)&&(!q||nz(m.n+' '+m.sp+' '+m.ab).includes(q)))r.unshift(m);
+$('pl').innerHTML=r.length?r.map(p=>p.id===0?`<div class="card"><button class="cm" data-click="det(0)"><span class="av">${p.av}</span><span class="in"><b>${esc(p.n)}</b><small>${esc(p.sp)} · ${p.ex} anos</small><small>Seu anúncio · Novo</small></span><span class="pr">R$ ${p.pr}<small>/hora</small></span></button></div>`:`<div class="card"><button class="cm" data-click="det(${p.id})"><span class="av">${p.av}</span><span class="in"><b>${esc(p.n)}</b><small>${esc(p.sp)} · ${p.ex} anos · ${fd(p)}</small><small style="color:#8a5a00">★ ${p.rt} <span style="color:var(--mu)">(${p.rv})</span></small></span><span class="pr">R$ ${p.pr}<small>/hora</small></span></button><button class="hv ${S.fav.includes(p.id)?'on':''}" data-click="fav(${p.id})" aria-label="Favoritar ${esc(p.n)}">♥</button></div>`).join(''):empty('🔍','Nenhum profissional encontrado','Tente outra busca ou categoria.')}
+function fav(id){const i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();list();if(cur=='detail')det(id)}
+function gps(){if(!navigator.geolocation)return toast('Este aparelho não tem GPS.');toast('Buscando sua localização…');
+navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;U={x:(lo-C[1])*111.2*Math.cos(C[0]*Math.PI/180),y:(la-C[0])*111.2};list();toast('Distâncias atualizadas pelo GPS');
+fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${la}&lon=${lo}&zoom=17&addressdetails=1&accept-language=pt-BR`).then(r=>r.json()).then(d=>{const a=d.address||{};setLoc(a.road||'Local atual',(a.suburb?a.suburb+', ':'')+(a.city||a.town||a.village||''))}).catch(()=>{})},
+e=>toast(e.code==1?'Permita o acesso à localização no navegador.':'Não foi possível obter a localização. Tente de novo.'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}
+
+/* ---------- detalhe ---------- */
+function det(id){if(!id)return detMeu();cp=P[id-1];const p=cp,f=S.fav.includes(id);
+$('dc').innerHTML=`<div class="card dt"><div class="av">${p.av}</div><h2>${esc(p.n)}</h2><p>${esc(p.sp)} · ${p.ex} anos de experiência</p><p style="color:#8a5a00;font-weight:600">★ ${p.rt} <span style="color:var(--mu);font-weight:400">(${p.rv} avaliações)</span></p><p style="margin:14px 0 0;text-align:left;background:#f8f9fa;padding:12px;border-radius:12px;font-size:0.875rem">${esc(p.ab)}</p><div class="kp"><div>R$ ${p.pr}<small>por hora</small></div><div>${fd(p)}<small>de você</small></div></div><button class="pri" data-click="openM()">Contratar</button><button class="sec" data-click="openConv(${id})">Enviar mensagem</button><button class="sec" data-click="fav(${id})">${f?'♥ Remover dos favoritos':'♡ Salvar nos favoritos'}</button></div>`;nav('detail')}
+
+/* ---------- prestador ---------- */
+const meu=()=>{const d=S.u&&S.u.on&&S.u.pj;return d&&d.ok&&d.docsOk?{id:0,n:d.nf,av:CAT[d.ct][0],sp:CAT[d.ct][1],c:+d.ct,ex:+d.xp,pr:+d.vh,ab:d.sb}:null};
+function detMeu(){const m=meu(),d=S.u.pj,n=s=>s.replace(/\D/g,'');if(!m)return nav('home');
+$('dc').innerHTML=`<div class="card dt"><div class="av">${m.av}</div><h2>${esc(m.n)}</h2><p>${esc(m.sp)} · ${m.ex} anos de experiência</p><p>R$ ${m.pr} por hora</p><p>${esc(m.ab)}</p><p>${d.tp=='cpf'?'':'CNPJ '+esc(d.cj)+'<br>'}📍 ${esc(d.en)}, ${esc(d.cd)}<br>✉️ ${esc(d.em)}</p><a class="pri lk" href="https://wa.me/55${n(d.wt)}" target="_blank" rel="noopener">WhatsApp ${esc(d.wt)}</a><a class="sec lk" href="tel:+55${n(d.tl)}">Ligar ${esc(d.tl)}</a></div>`;nav('detail')}
+const PJ=['tp','idt','nf','rs','cj','ct','tl','wt','em','en','cd','vh','xp','sb'];
+function abrePj(){const u=S.u,d=Object.assign({tp:u.pj?'cnpj':'cpf',idt:'rg',ct:0},u.pj||{rs:u.n,cj:u.c,tl:u.p,wt:u.p,en:u.a,cd:u.t});PJ.forEach(i=>$(i).value=d[i]===undefined?'':d[i]);$('pe').textContent='';$('vb').hidden=true;$('ps').disabled=false;$('pjf').hidden=false;campos();$('nf').focus()}
+function liga(){if(!S.u.pj||!(S.u.pj.ok&&S.u.pj.docsOk))return abrePj();S.u.on=!S.u.on;save();rpf();list();$('sw').focus();toast(S.u.on?'Seu anúncio está ligado':'Seu anúncio está desligado')}
+function cnpjOk(v){v=v.replace(/[^0-9A-Z]/g,'');if(!/^[0-9A-Z]{12}\d{2}$/.test(v)||/^(.)\1+$/.test(v))return false;for(let t=12;t<14;t++){let s=0;for(let i=0;i<t;i++)s+=(v.charCodeAt(i)-48)*((t-1-i)%8+2);if((s%11<2?0:11-s%11)!=v[t])return false}return true}
+/* ---------- verificação ---------- */
+// Cole aqui a configuração do seu projeto Firebase para enviar SMS de verdade: {apiKey:'',authDomain:'',projectId:'',appId:''}
+const FIREBASE=null;
+const aberto=()=>!$('pjf').hidden;
+async function consultaCnpj(v){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let res,j;
+try{res=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+v,{signal:c.signal});if(res.ok)j=await res.json()}catch(e){}finally{clearTimeout(t)}
+if(res&&res.status===404)return{erro:'CNPJ não encontrado na base da Receita consultada.'};
+if(!j)return{erro:'Não foi possível consultar o CNPJ agora. Verifique a internet e tente de novo.'};
+const s=String(j.descricao_situacao_cadastral||'').toUpperCase();
+return s==='ATIVA'?{razao:j.razao_social}:{erro:'Este CNPJ não está ativo (situação: '+(s||'desconhecida')+').'}}
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
+let captcha;
+async function enviaCodigo(num){
+if(!FIREBASE){const cod=String(100000+Math.random()*900000|0),fim=Date.now()+3e5;let n=0;return{aviso:'MODO DE TESTE: nenhum SMS foi enviado. Use o código '+cod+'.',confere:async x=>++n<=3&&Date.now()<fim&&x===cod}}
+const base='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+if(!window.firebase)await script(base+'app-compat.js');
+if(!firebase.auth)await script(base+'auth-compat.js');
+if(!firebase.apps.length)firebase.initializeApp(FIREBASE);
+firebase.auth().languageCode='pt-BR';
+if(captcha)captcha.clear();$('rc').innerHTML='<div></div>';
+captcha=new firebase.auth.RecaptchaVerifier($('rc').firstChild,{size:'normal'});
+const conf=await firebase.auth().signInWithPhoneNumber('+55'+num,captcha);
+return{aviso:'Enviamos um SMS com o código.',confere:async x=>{try{await conf.confirm(x);await firebase.auth().signOut();return true}catch(e){return false}}}}
+function verifica(num){return new Promise(fim=>{let envio;
+const mandar=async()=>{envio=null;$('pe').textContent='';$('vc').value='';$('vre').disabled=true;$('vb').hidden=false;$('vt').textContent='Enviando para ('+num.slice(0,2)+') •••••-'+num.slice(-4)+'…';
+try{envio=await enviaCodigo(num);$('vt').textContent='Telefone final '+num.slice(-4)+'. '+envio.aviso;$('vc').focus()}catch(e){$('pe').textContent='Não foi possível enviar o SMS. Tente reenviar.'}
+setTimeout(()=>$('vre').disabled=false,30000)};
+$('vre').onclick=mandar;
+$('vok').onclick=async()=>{if(!envio)return;if(await envio.confere($('vc').value.trim())){$('vb').hidden=true;$('pe').textContent='';fim()}else $('pe').textContent='Código incorreto ou expirado. Confira ou peça um novo.'};
+mandar()})}
+async function conclui(d){const b=$('ps');if(b.disabled)return;b.disabled=true;$('pe').textContent='';if(d.tp=='cnpj')toast('Consultando o CNPJ…');
+const c=d.tp=='cnpj'?await consultaCnpj(d.cj.replace(/[^0-9A-Z]/g,'')):{};if(!aberto())return;
+if(c.erro){$('pe').textContent=c.erro;b.disabled=false;return}
+S.u.ver=S.u.ver||[];
+for(const num of new Set([d.tl,d.wt].map(v=>v.replace(/\D/g,'')))){if(S.u.ver.includes(num))continue;await verifica(num);if(!aberto())return;S.u.ver.push(num);save()}
+d.ok=true;d.docsOk=true;if(c.razao)d.rs=c.razao;S.u.pj=d;S.u.on=true;save();rpf();list();$('sw').focus();toast('Cadastro concluído. Anúncio ligado')}
+function salvaPj(e){e.preventDefault();const d={};PJ.forEach(i=>{d[i]=$(i).value.trim();$(i).removeAttribute('aria-invalid')});const tel=v=>/^[1-9]{2}9\d{8}$/.test(v.replace(/\D/g,''));
+const erro=[['nf',d.nf.length>2,'Informe o nome fantasia.'],['rs',d.rs.length>2,'Informe a razão social ou o responsável.'],['cj',d.tp=='cpf'?cpfOk(d.cj):cnpjOk(d.cj),d.tp=='cpf'?'CPF inválido. Confira os 11 dígitos.':'CNPJ inválido. Confira os 14 caracteres.'],['tl',tel(d.tl),'Informe um celular com DDD, que receba SMS.'],['wt',tel(d.wt),'Informe um WhatsApp com DDD (11 dígitos).'],['em',/^\S+@\S+\.\S+$/.test(d.em),'E-mail inválido.'],['en',d.en.length>4,'Informe o endereço comercial.'],['cd',d.cd.length>2,'Informe cidade e estado.'],['vh',+d.vh>0,'Informe o preço por hora.'],['xp',d.xp!==''&&+d.xp>=0,'Informe os anos de experiência.'],['sb',d.sb.length>=10,'Descreva seu serviço (mínimo de 10 caracteres).']].find(x=>!x[1]);
+if(erro){$('pe').textContent=erro[2];$(erro[0]).setAttribute('aria-invalid','true');$(erro[0]).focus();return}
+const ant=S.u.pj;if(!(ant&&ant.docsOk&&ant.idt==d.idt&&ant.cj==d.cj&&!Object.keys(F).length)){const falta=DOCS[d.idt].findIndex((x,i)=>!F[i]);if(falta>=0){$('pe').textContent='Falta a foto: '+DOCS[d.idt][falta]+'.';$('doc'+falta).focus();return}}
+conclui(d)}
+$('ct').innerHTML=CAT.map((c,i)=>`<option value="${i}">${c[1]}</option>`).join('');
+$('tl').oninput=$('wt').oninput=$('fp').oninput;
+$('cj').oninput=e=>{if($('tp').value=='cpf')return $('fc').oninput(e);const v=e.target.value.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,14);e.target.value=v.replace(/^(.{2})(.)/,'$1.$2').replace(/^(.{6})(.)/,'$1.$2').replace(/^(.{10})(.)/,'$1/$2').replace(/^(.{15})(.)/,'$1-$2')};
+/* ---------- documentos (as fotos ficam só na memória) ---------- */
+const DOCS={rg:['Identidade, frente','Identidade, verso'],cnh:['CNH, frente','CNH, verso'],crnm:['CRNM, frente','CRNM, verso'],pas:['Passaporte, página com foto','Visto, carimbo de entrada ou protocolo da Polícia Federal']};
+let F={};
+function campos(){Object.values(F).forEach(URL.revokeObjectURL);F={};$('docs').innerHTML=DOCS[$('idt').value].map((n,i)=>`<label for="doc${i}">📷 ${n}</label><input type="file" id="doc${i}" accept="image/*" capture="environment" data-change="foto(this,${i})"><div class="ph" id="dp${i}"></div>`).join('')}
+function foto(inp,i){const f=inp.files[0];delete F[i];$('dp'+i).innerHTML='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+const ruim=m=>{inp.value='';URL.revokeObjectURL(url);$('pe').textContent=m};
+im.onload=()=>{if(Math.max(im.width,im.height)<800)return ruim('Foto muito pequena ou ilegível. Tire outra, mais de perto e com boa luz.');F[i]=url;$('pe').textContent='';$('dp'+i).innerHTML=`<img src="${url}" alt="Prévia: ${DOCS[$('idt').value][i]}">`};
+im.onerror=()=>ruim('Não foi possível ler a imagem.');im.src=url}
+$('idt').onchange=campos;
+$('tp').onchange=()=>$('cj').value='';
+
+
+/* ---------- solicitação ---------- */
+function openM(){antes=document.activeElement;$('app').inert=true;$('mt').textContent='Contratar '+cp.n;$('md').value='';$('cc').textContent='0/150';$('mw').value='';$('mw').min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);ph=[];rp();$('mr').textContent='';$('ms').disabled=false;$('m').hidden=false;$('md').focus()}
+function closeM(){if($('m').hidden)return;$('m').hidden=true;$('app').inert=false;if(antes&&antes.isConnected)antes.focus()}
+$('md').oninput=()=>$('cc').textContent=$('md').value.length+'/150';
+document.onkeydown=e=>{if(e.key=='Escape')closeM()};
+function rp(){$('pv').innerHTML=ph.map((s,i)=>`<div><img src="${s}" alt="Foto ${i+1}"><button type="button" data-click="ph.splice(${i},1);rp()" aria-label="Remover foto ${i+1}">✕</button></div>`).join('');$('pa').hidden=ph.length>=3}
+function addPh(inp){[...inp.files].slice(0,3-ph.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ph.push(c.toDataURL('image/jpeg',.7));rp()};im.onerror=()=>toast('Não foi possível ler essa foto.');im.src=r.result};r.readAsDataURL(f)});inp.value=''}
+function sub(e){e.preventDefault();const d=$('md').value.trim(),w=$('mw').value;
+if(d.length<10){$('mr').textContent='Descreva o serviço com pelo menos 10 caracteres.';return}
+if(w&&new Date(w)<Date.now()-6e4){$('mr').textContent='Escolha uma data e hora no futuro.';return}
+const when=w?new Date(w).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'o quanto antes';
+const o={id:Date.now(),pid:cp.id,pro:cp.n,svc:cp.sp,price:cp.pr,desc:d,when,ph:[...ph],st:'pending',t:Date.now(),rating:0};
+S.orders.unshift(o);msg(cp.id,'me','Olá! Preciso de ajuda: '+d);save();badges();acc(o);closeM();toast('Solicitação enviada para '+cp.n);nav('orders')}
+function acc(o){setTimeout(()=>{if(o.st!='pending')return;o.st='active';msg(o.pid,'pro',`Olá! Recebi seu pedido de ${o.svc.toLowerCase()}. Posso atender ${o.when}. Qual o melhor ponto de referência?`);save();badges();toast('✅ '+o.pro+' aceitou seu pedido');if(cur=='orders')ro()},Math.max(0,o.t+8000-Date.now()))}
+
+/* ---------- pedidos ---------- */
+function ro(){$('ol').innerHTML=S.orders.length?S.orders.map(o=>`<div class="card ord ${o.st}"><div class="row"><b>${esc(o.pro)}</b><span class="tag">${ST[o.st]}</span></div><p>${esc(o.svc)} · R$ ${o.price}/hora</p><p>🗓 ${esc(o.when)}</p><p>${esc(o.desc)}</p>${o.ph.length?`<div class="ph">${o.ph.map(s=>`<img src="${s}" alt="Foto do serviço">`).join('')}</div>`:''}<div class="row act">${o.st=='pending'||o.st=='active'?`<button class="x" data-click="setSt(${o.id},'canceled')">Cancelar</button>`:''}${o.st=='active'?`<button data-click="setSt(${o.id},'done')">Concluir</button>`:''}${o.st!='canceled'?`<button data-click="openConv(${o.pid})">Conversar</button>`:''}${o.st=='done'?`<span class="stars">${o.rating?'Sua nota: '+[1,2,3,4,5].map(n=>`<i class="${n<=o.rating?'on':''}">★</i>`).join(''):'Avalie: '+[1,2,3,4,5].map(n=>`<button data-click="rate(${o.id},${n})" aria-label="${n} estrelas">★</button>`).join('')}</span>`:''}</div></div>`).join(''):empty('📋','Nenhum pedido ainda','Escolha um profissional e toque em “Contratar”.')}
+function setSt(id,st){const o=S.orders.find(o=>o.id==id);if(!o||st=='canceled'&&!confirm('Cancelar este pedido?'))return;o.st=st;save();badges();ro();if(st=='done')toast('Pedido concluído. Avalie o profissional!')}
+function rate(id,n){S.orders.find(o=>o.id==id).rating=n;save();ro();toast('Obrigado pela avaliação!')}
+
+/* ---------- chat ---------- */
+function chat(pid){let c=S.chats.find(c=>c.pid==pid);if(!c){c={pid,msgs:[],unread:0};S.chats.unshift(c)}return c}
+function msg(pid,f,x){const c=chat(pid);c.msgs.push({f,x,t:Date.now()});if(f=='pro')c.unread=cur=='conv'&&op==pid?0:c.unread+1;S.chats=[c,...S.chats.filter(k=>k!==c)];save();badges();if(cur=='conv'&&op==pid)rm();if(cur=='chat')rc()}
+function rc(){$('cl').innerHTML=S.chats.length?S.chats.map(c=>{const p=P[c.pid-1],m=c.msgs[c.msgs.length-1];return `<button class="card cm" data-click="openConv(${p.id})"><span class="av">${p.av}</span><span class="in"><b>${esc(p.n)}</b><small>${m?esc(m.x.slice(0,50)):'Nova conversa'}</small></span><span class="pr" style="font-weight:400;font-size:0.6875rem;color:var(--mu);padding:0">${m?hm(m.t):''}${c.unread?`<i class="bd" style="position:static;display:block;margin:4px 0 0 auto">${c.unread}</i>`:''}</span></button>`}).join(''):empty('💬','Nenhuma conversa','Abra um perfil e toque em “Enviar mensagem”.')}
+function openConv(pid){op=pid;chat(pid).unread=0;save();nav('conv');$('ttl').textContent=P[pid-1].n;badges();rm();}
+function rm(){const c=chat(op);$('msgs').innerHTML=c.msgs.length?c.msgs.map(m=>`<div class="bb ${m.f}">${esc(m.x)}<small>${hm(m.t)}</small></div>`).join(''):empty('👋','Diga olá','Combine detalhes e horário com '+esc(P[op-1].n)+'.');scrollTo(0,document.body.scrollHeight)}
+function send(e){e.preventDefault();const x=$('mi').value.trim();if(!x)return;$('mi').value='';const pid=op;msg(pid,'me',x);setTimeout(()=>msg(pid,'pro',RP[Math.random()*RP.length|0]),1400+Math.random()*1200)}
+
+/* ---------- perfil ---------- */
+function rpf(){const u=S.u;$('pjf').hidden=true;$('pje').hidden=!u.pj;$('sw').setAttribute('aria-checked',!!u.on);$('sw').innerHTML='<i aria-hidden="true"></i>Prestador '+(u.on?'ligado':'desligado');$('pf').innerHTML=`<div class="av" style="width:88px;height:88px;font-size:2.75rem;margin:0 auto 10px;background:linear-gradient(135deg,#0047b3,var(--b))">👤</div><h2>${esc(u.n)}</h2><p style="color:var(--mu);font-size:0.875rem">CPF •••.•••.•••-${esc(u.c.slice(-2))}</p><p style="color:var(--mu);font-size:0.875rem">📱 ${esc(u.p)}</p><p style="color:var(--mu);font-size:0.875rem;margin-top:6px">📍 ${esc(u.a)}<br>${esc(u.t)}</p>`}
+
+
+/* ---------- eventos (sem handlers inline: compatível com bloqueadores/CSP) ---------- */
+const RUN={};
+function run(code,el,ev){
+  try{(RUN[code]||(RUN[code]=new Function('event','this_',"with(window){return (function(){"+code+"}).call(this_)}")))(ev,el)}
+  catch(err){console.error('PraJá:',err);toast('Algo deu errado. Recarregue a página.')}
+}
+['click','submit','input','change'].forEach(t=>document.addEventListener(t,ev=>{
+  const el=ev.target.closest&&ev.target.closest('[data-'+t+']');
+  if(!el)return;
+  if(t==='submit')ev.preventDefault();
+  const k=el.getAttribute('data-'+t);
+  run(k,el,ev);
+  if(t==='click'&&!el.isConnected){const n=[...document.querySelectorAll('[data-click]')].find(x=>x.getAttribute('data-click')===k&&x.offsetParent);if(n)n.focus({preventScroll:true})}
+},true));
+
+/* ---------- acessibilidade ---------- */
+let A={l:0,c:false};try{Object.assign(A,JSON.parse(localStorage.getItem('praja:a11y')))}catch(e){}
+function aplica(){const d=document.documentElement;d.style.fontSize=[100,118,137][A.l]+'%';d.classList.toggle('ac',A.c);marcar();try{localStorage.setItem('praja:a11y',JSON.stringify(A))}catch(e){}}
+function letra(){A.l=(A.l+1)%3;aplica();toast('Letra '+['normal','grande','muito grande'][A.l])}
+function contraste(){A.c=!A.c;aplica();toast('Alto contraste '+(A.c?'ligado':'desligado'))}
+function marcar(){const q=s=>document.querySelectorAll(s);
+q('.chips button,.hv,#fv').forEach(e=>e.setAttribute('aria-pressed',e.classList.contains('on')));
+q('.bac').forEach(e=>e.setAttribute('aria-pressed',A.c));
+q('.nav button').forEach(e=>e.classList.contains('on')?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+q('.av').forEach(e=>e.setAttribute('aria-hidden','true'));
+const b=$('hb');b.parentNode.setAttribute('aria-label','Conversas'+(b.hidden?'':', '+b.textContent+' não lidas'))}
+new MutationObserver(marcar).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+aplica();
+S.u?start():showLogin();
+</script>
+</body>
+</html>
